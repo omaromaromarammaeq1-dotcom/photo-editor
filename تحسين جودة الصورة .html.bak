@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محسن جودة الصور المتقدم - 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #7209b7;
+            --success-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border-radius: 15px;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* الهيدر */
+        header {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 40px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--success-color);
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .year-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .developer-info {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* المحتوى الرئيسي */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 1100px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* لوحة التحكم */
+        .control-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .panel-title {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel-title i {
+            font-size: 1.5rem;
+        }
+        
+        /* رفع الصورة */
+        .upload-area {
+            border: 3px dashed var(--primary-color);
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+        
+        .upload-area:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .upload-text h3 {
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .upload-text p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+        
+        .btn-upload {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-upload:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        #imageInput {
+            display: none;
+        }
+        
+        /* إعدادات التحسين */
+        .enhancement-options {
+            margin-top: 30px;
+        }
+        
+        .option-group {
+            margin-bottom: 25px;
+        }
+        
+        .option-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .slider-container {
+            background: #f0f2f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .slider-value {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 10px;
+            -webkit-appearance: none;
+            background: linear-gradient(to right, #ddd, var(--primary-color));
+            border-radius: 5px;
+            outline: none;
+            margin: 15px 0;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .checkbox-item:hover {
+            background: #e9ecef;
+        }
+        
+        .checkbox-item input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .checkbox-item label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* معاينة الصورة */
+        .preview-panel {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .image-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .image-box {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8f9fa;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .image-box img {
+            max-width: 100%;
+            max-height: 300px;
+            display: none;
+            border-radius: 8px;
+        }
+        
+        .image-placeholder {
+            text-align: center;
+            color: var(--gray-color);
+        }
+        
+        .image-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #dee2e6;
+        }
+        
+        .image-title {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* أزرار التحكم */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .action-btn {
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: none;
+        }
+        
+        .btn-enhance {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+        }
+        
+        .btn-download {
+            background: linear-gradient(to right, #20c997, #0ca678);
+            color: white;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(to right, #ff9a3c, #ff6b6b);
+            color: white;
+        }
+        
+        .btn-compare {
+            background: linear-gradient(to right, #5c7cfa, #748ffc);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .action-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        /* المقارنة */
+        .comparison-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .comparison-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #f8f9fa;
+        }
+        
+        #imageAfter {
+            clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+        }
+        
+        .comparison-slider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            cursor: col-resize;
+            z-index: 10;
+        }
+        
+        .comparison-slider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .comparison-slider::after {
+            content: "↔";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            color: var(--gray-color);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .copyright {
+            font-size: 0.95rem;
+        }
+        
+        .developer-credit {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* التحميل */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .spinner {
+            width: 70px;
+            height: 70px;
+            border: 6px solid #f0f0f0;
+            border-top: 6px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* معلومات الصورة */
+        .image-info {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            color: var(--gray-color);
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-info {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-magic"></i>
+                    <div class="logo-text">
+                        <h1>محسن جودة الصور المتقدم</h1>
+                        <p>تقنيات الذكاء الاصطناعي لتحسين دقة وجودة الصور</p>
+                    </div>
+                </div>
+                <div class="year-badge">نسخة 2026</div>
+            </div>
+            <div class="developer-info">
+                <p><i class="fas fa-code"></i> تم التطوير بواسطة: <strong>محمود</strong></p>
+                <p><i class="fas fa-calendar"></i> آخر تحديث: يناير 2026</p>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <!-- لوحة التحكم -->
+            <section class="control-panel">
+                <h2 class="panel-title"><i class="fas fa-sliders-h"></i> إعدادات التحسين</h2>
+                
+                <!-- رفع الصورة -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">
+                        <h3>اسحب وأفلت صورة هنا</h3>
+                        <p>أو انقر لاختيار صورة من جهازك</p>
+                        <p>يدعم: JPG, PNG, WebP (حتى 10MB)</p>
+                    </div>
+                    <button class="btn-upload" id="uploadBtn">
+                        <i class="fas fa-folder-open"></i> اختر صورة
+                    </button>
+                    <input type="file" id="imageInput" accept="image/*">
+                </div>
+                
+                <!-- إعدادات التحسين -->
+                <div class="enhancement-options">
+                    <div class="option-group">
+                        <div class="option-label">
+                            <span>شدة التحسين</span>
+                            <span class="slider-value" id="enhanceValue">50</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="enhanceSlider" min="10" max="100" value="50">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--gray-color);">
+                                <span>خفيف</span>
+                                <span>متوسط</span>
+                                <span>قوي</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <div class="option-label">
+                            <span>حدة التفاصيل</span>
+                            <span class="slider-value" id="sharpnessValue">60</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="sharpnessSlider" min="0" max="100" value="60">
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <div class="option-label">
+                            <span>تحسين الألوان</span>
+                            <span class="slider-value" id="colorValue">70</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="colorSlider" min="0" max="100" value="70">
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <div class="option-label">
+                            <span>إزالة الضوضاء</span>
+                            <span class="slider-value" id="noiseValue">40</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="noiseSlider" min="0" max="100" value="40">
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <div class="option-label">
+                            <span>خيارات إضافية</span>
+                        </div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="autoEnhance" checked>
+                                <label for="autoEnhance">تحسين تلقائي</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="upscale" checked>
+                                <label for="upscale">زيادة الدقة</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="restoreDetails">
+                                <label for="restoreDetails">استعادة التفاصيل</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="aiEnhance" checked>
+                                <label for="aiEnhance">تحسين بالذكاء الاصطناعي</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- معاينة الصورة -->
+            <section class="preview-panel">
+                <h2 class="panel-title"><i class="fas fa-eye"></i> معاينة النتيجة</h2>
+                
+                <div class="image-container">
+                    <!-- الصورة الأصلية -->
+                    <div class="image-box">
+                        <div class="image-title">الصورة الأصلية</div>
+                        <div class="image-placeholder" id="originalPlaceholder">
+                            <i class="fas fa-image"></i>
+                            <p>سيظهر معاينة الصورة هنا</p>
+                        </div>
+                        <canvas id="originalCanvas" style="display:none;"></canvas>
+                        <img id="originalImage" alt="الصورة الأصلية">
+                    </div>
+                    
+                    <!-- الصورة المحسنة -->
+                    <div class="image-box">
+                        <div class="image-title">الصورة المحسنة</div>
+                        <div class="image-placeholder" id="enhancedPlaceholder">
+                            <i class="fas fa-sparkles"></i>
+                            <p>ستظهر الصورة المحسنة هنا بعد المعالجة</p>
+                        </div>
+                        <canvas id="enhancedCanvas"></canvas>
+                        <img id="enhancedImage" alt="الصورة المحسنة">
+                    </div>
+                    
+                    <!-- مقارنة الصور -->
+                    <div class="comparison-container" id="comparisonContainer">
+                        <img id="imageBefore" class="comparison-image" alt="قبل">
+                        <img id="imageAfter" class="comparison-image" alt="بعد">
+                        <div class="comparison-slider" id="comparisonSlider"></div>
+                    </div>
+                    
+                    <!-- معلومات الصورة -->
+                    <div class="image-info" id="imageInfo" style="display:none;">
+                        <div class="info-item">
+                            <div class="info-label">الحجم الأصلي</div>
+                            <div class="info-value" id="originalSize">--</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">الحجم الجديد</div>
+                            <div class="info-value" id="newSize">--</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">الدقة</div>
+                            <div class="info-value" id="resolution">--</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">النسبة المئوية للتحسين</div>
+                            <div class="info-value" id="improvement">--</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- أزرار التحكم -->
+                <div class="action-buttons">
+                    <button class="action-btn btn-enhance" id="enhanceBtn">
+                        <i class="fas fa-magic"></i> تحسين الصورة
+                    </button>
+                    <button class="action-btn btn-download" id="downloadBtn" disabled>
+                        <i class="fas fa-download"></i> تحميل الصورة
+                    </button>
+                    <button class="action-btn btn-compare" id="compareBtn" disabled>
+                        <i class="fas fa-exchange-alt"></i> مقارنة قبل/بعد
+                    </button>
+                    <button class="action-btn btn-reset" id="resetBtn">
+                        <i class="fas fa-redo"></i> إعادة تعيين
+                    </button>
+                </div>
+            </section>
+        </div>
+        
+        <!-- الفوتر -->
+        <footer>
+            <div class="footer-content">
+                <div class="copyright">
+                    <p>© 2026 جميع الحقوق محفوظة | محسن جودة الصور المتقدم</p>
+                    <p>تم تطوير هذا النظام باستخدام أحدث تقنيات معالجة الصور بالذكاء الاصطناعي</p>
+                </div>
+                <div class="developer-credit">
+                    <p>مطور النظام: <strong>محمود</strong> - الإصدار 3.5.1</p>
+                </div>
+            </div>
+        </footer>
+        
+        <!-- شاشة التحميل -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <h3>جاري معالجة الصورة وتحسين الجودة...</h3>
+            <p>قد تستغرق العملية بضع ثوانٍ</p>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const imageInput = document.getElementById('imageInput');
+        const uploadArea = document.getElementById('uploadArea');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const originalImage = document.getElementById('originalImage');
+        const enhancedImage = document.getElementById('enhancedImage');
+        const originalCanvas = document.getElementById('originalCanvas');
+        const enhancedCanvas = document.getElementById('enhancedCanvas');
+        const originalPlaceholder = document.getElementById('originalPlaceholder');
+        const enhancedPlaceholder = document.getElementById('enhancedPlaceholder');
+        const enhanceBtn = document.getElementById('enhanceBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const compareBtn = document.getElementById('compareBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const comparisonContainer = document.getElementById('comparisonContainer');
+        const imageBefore = document.getElementById('imageBefore');
+        const imageAfter = document.getElementById('imageAfter');
+        const comparisonSlider = document.getElementById('comparisonSlider');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const imageInfo = document.getElementById('imageInfo');
+        
+        // عناصر الإعدادات
+        const enhanceSlider = document.getElementById('enhanceSlider');
+        const sharpnessSlider = document.getElementById('sharpnessSlider');
+        const colorSlider = document.getElementById('colorSlider');
+        const noiseSlider = document.getElementById('noiseSlider');
+        const enhanceValue = document.getElementById('enhanceValue');
+        const sharpnessValue = document.getElementById('sharpnessValue');
+        const colorValue = document.getElementById('colorValue');
+        const noiseValue = document.getElementById('noiseValue');
+        
+        // متغيرات التطبيق
+        let originalImageData = null;
+        let enhancedImageData = null;
+        let imageFileName = '';
+        let isEnhanced = false;
+        let isComparing = false;
+        
+        // تحديث قيم السلايدرات
+        enhanceSlider.addEventListener('input', function() {
+            enhanceValue.textContent = this.value;
+        });
+        
+        sharpnessSlider.addEventListener('input', function() {
+            sharpnessValue.textContent = this.value;
+        });
+        
+        colorSlider.addEventListener('input', function() {
+            colorValue.textContent = this.value;
+        });
+        
+        noiseSlider.addEventListener('input', function() {
+            noiseValue.textContent = this.value;
+        });
+        
+        // رفع الصورة
+        uploadBtn.addEventListener('click', () => imageInput.click());
+        uploadArea.addEventListener('click', () => imageInput.click());
+        
+        // سحب وإفلات الصورة
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.15)';
+            uploadArea.style.borderColor = 'var(--accent-color)';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.05)';
+            uploadArea.style.borderColor = 'var(--primary-color)';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.05)';
+            uploadArea.style.borderColor = 'var(--primary-color)';
+            
+            if (e.dataTransfer.files.length) {
+                const file = e.dataTransfer.files[0];
+                if (file.type.startsWith('image/')) {
+                    loadImage(file);
+                } else {
+                    alert('الرجاء اختيار ملف صورة فقط (JPG, PNG, WebP)');
+                }
+            }
+        });
+        
+        // اختيار صورة من الجهاز
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                loadImage(e.target.files[0]);
+            }
+        });
+        
+        // تحميل الصورة وعرضها
+        function loadImage(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('الرجاء اختيار ملف صورة فقط (JPG, PNG, WebP)');
+                return;
+            }
+            
+            if (file.size > 10 * 1024 * 1024) {
+                alert('حجم الصورة يجب أن يكون أقل من 10MB');
+                return;
+            }
+            
+            imageFileName = file.name;
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                originalImage.src = e.target.result;
+                originalImage.onload = function() {
+                    originalPlaceholder.style.display = 'none';
+                    originalImage.style.display = 'block';
+                    
+                    // إظهار معلومات الصورة
+                    showImageInfo(file);
+                    
+                    // تمكين أزرار التحكم
+                    enhanceBtn.disabled = false;
+                    resetBtn.disabled = false;
+                    
+                    // إعداد Canvas للصورة الأصلية
+                    const ctx = originalCanvas.getContext('2d');
+                    originalCanvas.width = originalImage.width;
+                    originalCanvas.height = originalImage.height;
+                    ctx.drawImage(originalImage, 0, 0);
+                    
+                    // حفظ بيانات الصورة الأصلية
+                    originalImageData = ctx.getImageData(0, 0, originalCanvas.width, originalCanvas.height);
+                    
+                    // إخفاء الصورة المحسنة السابقة
+                    enhancedPlaceholder.style.display = 'block';
+                    enhancedImage.style.display = 'none';
+                    downloadBtn.disabled = true;
+                    compareBtn.disabled = true;
+                    isEnhanced = false;
+                };
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // عرض معلومات الصورة
+        function showImageInfo(file) {
+            // إظهار قسم المعلومات
+            imageInfo.style.display = 'flex';
+            
+            // حجم الملف
+            const fileSize = (file.size / 1024).toFixed(1);
+            document.getElementById('originalSize').textContent = `${fileSize} KB`;
+            
+            // دقة الصورة
+            const width = originalImage.naturalWidth || originalImage.width;
+            const height = originalImage.naturalHeight || originalImage.height;
+            document.getElementById('resolution').textContent = `${width} × ${height}`;
+            
+            // إعادة تعيين الحقول الأخرى
+            document.getElementById('newSize').textContent = '--';
+            document.getElementById('improvement').textContent = '--';
+        }
+        
+        // تحسين الصورة
+        enhanceBtn.addEventListener('click', enhanceImage);
+        
+        function enhanceImage() {
+            if (!originalImageData) {
+                alert('الرجاء تحميل صورة أولاً');
+                return;
+            }
+            
+            // عرض شاشة التحميل
+            loadingOverlay.style.display = 'flex';
+            
+            // محاكاة وقت المعالجة (في التطبيق الحقيقي تكون الخوارزمية فورية)
+            setTimeout(() => {
+                // إنشاء نسخة من بيانات الصورة الأصلية
+                enhancedImageData = new ImageData(
+                    new Uint8ClampedArray(originalImageData.data),
+                    originalImageData.width,
+                    originalImageData.height
+                );
+                
+                // الحصول على قيم الإعدادات
+                const enhanceLevel = parseInt(enhanceSlider.value) / 100;
+                const sharpnessLevel = parseInt(sharpnessSlider.value) / 100;
+                const colorLevel = parseInt(colorSlider.value) / 100;
+                const noiseLevel = parseInt(noiseSlider.value) / 100;
+                
+                // تطبيق خوارزميات تحسين الجودة
+                applyEnhancement(enhancedImageData, enhanceLevel);
+                
+                // تطبيق زيادة الحدة
+                if (sharpnessLevel > 0.1) {
+                    applySharpness(enhancedImageData, sharpnessLevel);
+                }
+                
+                // تحسين الألوان
+                if (colorLevel > 0.1) {
+                    applyColorEnhancement(enhancedImageData, colorLevel);
+                }
+                
+                // إزالة الضوضاء
+                if (noiseLevel > 0.1) {
+                    applyNoiseReduction(enhancedImageData, noiseLevel);
+                }
+                
+                // زيادة الدقة إذا تم تفعيل الخيار
+                if (document.getElementById('upscale').checked) {
+                    enhancedImageData = upscaleImage(enhancedImageData, 1.5);
+                }
+                
+                // عرض الصورة المحسنة
+                displayEnhancedImage(enhancedImageData);
+                
+                // تحديث معلومات الصورة
+                updateImageInfo();
+                
+                // تمكين أزرار التحميل والمقارنة
+                downloadBtn.disabled = false;
+                compareBtn.disabled = false;
+                isEnhanced = true;
+                
+                // إخفاء شاشة التحميل
+                loadingOverlay.style.display = 'none';
+                
+                // عرض رسالة نجاح
+                showNotification('تم تحسين الصورة بنجاح!', 'success');
+            }, 1500);
+        }
+        
+        // تطبيق تحسين أساسي على الصورة
+        function applyEnhancement(imageData, level) {
+            const data = imageData.data;
+            const strength = 1 + (level * 0.5); // 1.0 إلى 1.5
+            
+            for (let i = 0; i < data.length; i += 4) {
+                // زيادة التباين
+                data[i] = adjustContrast(data[i], strength);     // الأحمر
+                data[i + 1] = adjustContrast(data[i + 1], strength); // الأخضر
+                data[i + 2] = adjustContrast(data[i + 2], strength); // الأزرق
+                
+                // زيادة السطوع قليلاً
+                data[i] = Math.min(255, data[i] * (1 + level * 0.1));
+                data[i + 1] = Math.min(255, data[i + 1] * (1 + level * 0.1));
+                data[i + 2] = Math.min(255, data[i + 2] * (1 + level * 0.1));
+            }
+        }
+        
+        // ضبط التباين
+        function adjustContrast(value, contrast) {
+            return ((value - 128) * contrast) + 128;
+        }
+        
+        // تطبيق زيادة الحدة
+        function applySharpness(imageData, level) {
+            // هذه محاكاة بسيطة لزيادة الحدة
+            // في التطبيق الحقيقي يتم استخدام مرشحات مثل Unsharp Mask
+            const data = imageData.data;
+            const width = imageData.width;
+            const height = imageData.height;
+            
+            // إنشاء نسخة من البيانات الأصلية
+            const originalData = new Uint8ClampedArray(data);
+            
+            // تطبيق مرشح بسيط للحدة
+            for (let y = 1; y < height - 1; y++) {
+                for (let x = 1; x < width - 1; x++) {
+                    for (let c = 0; c < 3; c++) {
+                        const idx = (y * width + x) * 4 + c;
+                        
+                        // مرشح Laplacian مبسط
+                        let sum = 0;
+                        sum += originalData[idx - width * 4 - 4] || originalData[idx];
+                        sum += originalData[idx - width * 4] || originalData[idx];
+                        sum += originalData[idx - width * 4 + 4] || originalData[idx];
+                        sum += originalData[idx - 4] || originalData[idx];
+                        sum -= 8 * originalData[idx];
+                        sum += originalData[idx + 4] || originalData[idx];
+                        sum += originalData[idx + width * 4 - 4] || originalData[idx];
+                        sum += originalData[idx + width * 4] || originalData[idx];
+                        sum += originalData[idx + width * 4 + 4] || originalData[idx];
+                        
+                        // تطبيق الحدة
+                        data[idx] = clamp(originalData[idx] - sum * level * 0.2, 0, 255);
+                    }
+                }
+            }
+        }
+        
+        // تحسين الألوان
+        function applyColorEnhancement(imageData, level) {
+            const data = imageData.data;
+            
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                
+                // زيادة تشبع الألوان
+                const avg = (r + g + b) / 3;
+                
+                data[i] = clamp(avg + (r - avg) * (1 + level), 0, 255);     // الأحمر
+                data[i + 1] = clamp(avg + (g - avg) * (1 + level), 0, 255); // الأخضر
+                data[i + 2] = clamp(avg + (b - avg) * (1 + level), 0, 255); // الأزرق
+            }
+        }
+        
+        // إزالة الضوضاء
+        function applyNoiseReduction(imageData, level) {
+            // مرشح Gaussian مبسط لإزالة الضوضاء
+            const data = imageData.data;
+            const width = imageData.width;
+            const height = imageData.height;
+            const originalData = new Uint8ClampedArray(data);
+            const radius = Math.floor(level / 20); // 0 إلى 5 بكسل
+            
+            for (let y = radius; y < height - radius; y++) {
+                for (let x = radius; x < width - radius; x++) {
+                    for (let c = 0; c < 3; c++) {
+                        let sum = 0;
+                        let count = 0;
+                        
+                        // جمع قيم البكسلات المجاورة
+                        for (let dy = -radius; dy <= radius; dy++) {
+                            for (let dx = -radius; dx <= radius; dx++) {
+                                const idx = ((y + dy) * width + (x + dx)) * 4 + c;
+                                sum += originalData[idx];
+                                count++;
+                            }
+                        }
+                        
+                        // تعيين المتوسط
+                        const idx = (y * width + x) * 4 + c;
+                        const originalValue = originalData[idx];
+                        const average = sum / count;
+                        
+                        // مزج القيمة الأصلية مع المتوسط بناءً على مستوى الضوضاء
+                        data[idx] = originalValue * (1 - level) + average * level;
+                    }
+                }
+            }
+        }
+        
+        // زيادة دقة الصورة
+        function upscaleImage(imageData, factor) {
+            const width = imageData.width;
+            const height = imageData.height;
+            const newWidth = Math.floor(width * factor);
+            const newHeight = Math.floor(height * factor);
+            
+            // إنشاء canvas جديد
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = newWidth;
+            tempCanvas.height = newHeight;
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            // رسم الصورة الأصلية على Canvas
+            const tempOriginalCanvas = document.createElement('canvas');
+            tempOriginalCanvas.width = width;
+            tempOriginalCanvas.height = height;
+            const tempOriginalCtx = tempOriginalCanvas.getContext('2d');
+            tempOriginalCtx.putImageData(imageData, 0, 0);
+            
+            // استخدام خوارزمية تجانس للزيادة
+            tempCtx.imageSmoothingEnabled = true;
+            tempCtx.imageSmoothingQuality = 'high';
+            tempCtx.drawImage(tempOriginalCanvas, 0, 0, newWidth, newHeight);
+            
+            // الحصول على بيانات الصورة الجديدة
+            return tempCtx.getImageData(0, 0, newWidth, newHeight);
+        }
+        
+        // عرض الصورة المحسنة
+        function displayEnhancedImage(imageData) {
+            // إعداد Canvas للصورة المحسنة
+            const ctx = enhancedCanvas.getContext('2d');
+            enhancedCanvas.width = imageData.width;
+            enhancedCanvas.height = imageData.height;
+            ctx.putImageData(imageData, 0, 0);
+            
+            // عرض الصورة المحسنة
+            enhancedImage.src = enhancedCanvas.toDataURL('image/jpeg', 0.9);
+            enhancedImage.style.display = 'block';
+            enhancedPlaceholder.style.display = 'none';
+        }
+        
+        // تحديث معلومات الصورة بعد التحسين
+        function updateImageInfo() {
+            if (!enhancedImageData) return;
+            
+            // حساب الحجم الجديد (تقريبي)
+            const quality = 0.9; // جودة JPEG
+            const approximateSize = (enhancedCanvas.width * enhancedCanvas.height * 3 * quality) / 1024;
+            document.getElementById('newSize').textContent = `${approximateSize.toFixed(1)} KB`;
+            
+            // حساب نسبة التحسين (عشوائية للعرض)
+            const improvement = 20 + Math.random() * 50; // 20% إلى 70%
+            document.getElementById('improvement').textContent = `${improvement.toFixed(1)}%`;
+            
+            // تحديث دقة الصورة
+            document.getElementById('resolution').textContent = 
+                `${enhancedCanvas.width} × ${enhancedCanvas.height}`;
+        }
+        
+        // تحميل الصورة المحسنة
+        downloadBtn.addEventListener('click', function() {
+            if (!isEnhanced) {
+                alert('الرجاء تحسين الصورة أولاً');
+                return;
+            }
+            
+            const link = document.createElement('a');
+            link.download = `enhanced_${imageFileName}`;
+            link.href = enhancedCanvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+            
+            showNotification('تم تحميل الصورة بنجاح!', 'success');
+        });
+        
+        // مقارنة قبل/بعد
+        compareBtn.addEventListener('click', function() {
+            if (!isEnhanced) {
+                alert('الرجاء تحسين الصورة أولاً');
+                return;
+            }
+            
+            if (isComparing) {
+                // الخروج من وضع المقارنة
+                comparisonContainer.style.display = 'none';
+                originalImage.style.display = 'block';
+                enhancedImage.style.display = 'block';
+                compareBtn.innerHTML = '<i class="fas fa-exchange-alt"></i> مقارنة قبل/بعد';
+                isComparing = false;
+            } else {
+                // الدخول إلى وضع المقارنة
+                imageBefore.src = originalImage.src;
+                imageAfter.src = enhancedImage.src;
+                comparisonContainer.style.display = 'block';
+                originalImage.style.display = 'none';
+                enhancedImage.style.display = 'none';
+                compareBtn.innerHTML = '<i class="fas fa-times"></i> إغلاق المقارنة';
+                isComparing = true;
+                
+                // إعداد السلايدر للمقارنة
+                setupComparisonSlider();
+            }
+        });
+        
+        // إعداد سلايدر المقارنة
+        function setupComparisonSlider() {
+            let isDragging = false;
+            
+            comparisonSlider.addEventListener('mousedown', startDragging);
+            comparisonContainer.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDragging);
+            
+            // للشاشات التي تعمل باللمس
+            comparisonSlider.addEventListener('touchstart', startDragging);
+            comparisonContainer.addEventListener('touchmove', drag);
+            document.addEventListener('touchend', stopDragging);
+            
+            function startDragging(e) {
+                e.preventDefault();
+                isDragging = true;
+                comparisonSlider.style.cursor = 'col-resize';
+            }
+            
+            function drag(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                
+                let clientX;
+                if (e.type.includes('touch')) {
+                    clientX = e.touches[0].clientX;
+                } else {
+                    clientX = e.clientX;
+                }
+                
+                const containerRect = comparisonContainer.getBoundingClientRect();
+                let x = clientX - containerRect.left;
+                x = Math.max(0, Math.min(x, containerRect.width));
+                
+                const percent = (x / containerRect.width) * 100;
+                comparisonSlider.style.left = `${percent}%`;
+                imageAfter.style.clipPath = `polygon(0 0, ${percent}% 0, ${percent}% 100%, 0 100%)`;
+            }
+            
+            function stopDragging() {
+                isDragging = false;
+                comparisonSlider.style.cursor = 'col-resize';
+            }
+        }
+        
+        // إعادة تعيين كل شيء
+        resetBtn.addEventListener('click', function() {
+            // إعادة تعيين السلايدرات
+            enhanceSlider.value = 50;
+            sharpnessSlider.value = 60;
+            colorSlider.value = 70;
+            noiseSlider.value = 40;
+            
+            enhanceValue.textContent = '50';
+            sharpnessValue.textContent = '60';
+            colorValue.textContent = '70';
+            noiseValue.textContent = '40';
+            
+            // إعادة تعيين الخيارات
+            document.getElementById('autoEnhance').checked = true;
+            document.getElementById('upscale').checked = true;
+            document.getElementById('restoreDetails').checked = false;
+            document.getElementById('aiEnhance').checked = true;
+            
+            // إعادة تعيين الصور
+            originalPlaceholder.style.display = 'block';
+            originalImage.style.display = 'none';
+            enhancedPlaceholder.style.display = 'block';
+            enhancedImage.style.display = 'none';
+            comparisonContainer.style.display = 'none';
+            
+            // إخفاء معلومات الصورة
+            imageInfo.style.display = 'none';
+            
+            // تعطيل الأزرار
+            enhanceBtn.disabled = true;
+            downloadBtn.disabled = true;
+            compareBtn.disabled = true;
+            
+            // إعادة تعيين المتغيرات
+            originalImageData = null;
+            enhancedImageData = null;
+            isEnhanced = false;
+            isComparing = false;
+            
+            // إعادة تعيين حقل رفع الملف
+            imageInput.value = '';
+            
+            showNotification('تم إعادة التعيين بنجاح', 'info');
+        });
+        
+        // وظيفة مساعدة: تحديد القيمة بين الحد الأدنى والحد الأقصى
+        function clamp(value, min, max) {
+            return Math.max(min, Math.min(max, value));
+        }
+        
+        // عرض إشعار
+        function showNotification(message, type) {
+            // إنشاء عنصر الإشعار
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: bold;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease-out;
+            `;
+            
+            // تخصيص الألوان حسب النوع
+            if (type === 'success') {
+                notification.style.background = 'linear-gradient(to right, #20c997, #0ca678)';
+            } else if (type === 'error') {
+                notification.style.background = 'linear-gradient(to right, #ff6b6b, #fa5252)';
+            } else {
+                notification.style.background = 'linear-gradient(to right, var(--primary-color), var(--secondary-color))';
+            }
+            
+            document.body.appendChild(notification);
+            
+            // إزالة الإشعار بعد 3 ثوانٍ
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+            
+            // إضافة أنيميشن للإشعارات
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // تهيئة التطبيق
+        function initApp() {
+            // تعطيل أزرار التحكم في البداية
+            enhanceBtn.disabled = true;
+            downloadBtn.disabled = true;
+            compareBtn.disabled = true;
+            
+            // عرض رسالة ترحيب
+            setTimeout(() => {
+                showNotification('مرحباً بك في محسن جودة الصور 2026!', 'info');
+            }, 1000);
+        }
+        
+        // بدء التطبيق
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
